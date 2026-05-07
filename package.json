@@ -1,0 +1,13 @@
+{
+  "name": "loopfinder",
+  "version": "1.0.0",
+  "description": "Loop Path Finder - Generate loop routes for running and cycling",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
