@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loop Path Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sidebar">
+    <header>
+      <h1>Loop Finder</h1>
+      <p class="subtitle">Find a circular walking or running route</p>
+    </header>
+
+    <section id="controls">
+      <div id="search-group">
+        <label for="location-input">Start location:</label>
+        <input
+          id="location-input"
+          type="text"
+          placeholder="Search address or click the map..."
+          autocomplete="off"
+        />
+        <div id="search-results" class="dropdown" hidden></div>
+        <button id="use-location-btn" class="secondary-btn">📍 Use My Location</button>
+      </div>
+
+      <div id="distance-group">
+        <label for="distance-slider">
+          Distance: <span id="distance-display">5</span> km
+        </label>
+        <input
+          id="distance-slider"
+          type="range"
+          min="1"
+          max="50"
+          value="5"
+          step="0.5"
+        />
+      </div>
+
+      <fieldset id="mode-group">
+        <legend>Activity type:</legend>
+        <label>
+          <input type="radio" name="mode" value="walking" checked />
+          Walking
+        </label>
+        <label>
+          <input type="radio" name="mode" value="running" />
+          Running
+        </label>
+      </fieldset>
+
+      <button id="find-route-btn" class="primary-btn">Find Route</button>
+    </section>
+
+    <section id="results" hidden>
+      <div id="route-info" class="card">
+        <p id="result-distance"></p>
+        <p id="result-time"></p>
+        <p id="result-accuracy"></p>
+      </div>
+
+      <div id="alternate-btns"></div>
+
+      <div id="export-btns">
+        <button id="google-maps-btn" class="secondary-btn">🗺️ Open in Google Maps</button>
+        <button id="kml-btn" class="secondary-btn">📥 Export as KML</button>
+        <button id="gpx-btn" class="secondary-btn">📥 Export as GPX</button>
+      </div>
+    </section>
+
+    <div id="error-panel" class="error-card" hidden>
+      <button id="error-close" class="close-btn">×</button>
+      <p id="error-message"></p>
+    </div>
+
+    <div id="loading-overlay" hidden>
+      <div class="spinner"></div>
+      <p id="loading-text">Finding routes...</p>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- Script load order is critical -->
+  <script src="config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="route-generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# API keys and secrets
+config.js
+
+# Environment
+.env
+.env.local
+.DS_Store
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
